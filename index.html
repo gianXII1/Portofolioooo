@@ -1,0 +1,1489 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio kreatif dengan estetika Ukiyo-e Jepang - Personal Branding Profesional">
+  <meta name="keywords" content="portfolio, ukiyo-e, web developer, designer, creative">
+  <title>G | Creative Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500;600;700&amp;family=Zen+Kaku+Gothic+New:wght@300;400;500;700&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    :root {
+      --bg-primary: #f5f0e8;
+      --bg-secondary: #e8e0d4;
+      --text-primary: #2c2416;
+      --accent-primary: #c41e3a;
+      --accent-secondary: #8b4513;
+    }
+    
+    .dark {
+      --bg-primary: #1a1612;
+      --bg-secondary: #2c2416;
+      --text-primary: #f5f0e8;
+      --accent-primary: #ff4d6a;
+      --accent-secondary: #d4a574;
+    }
+    
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: var(--accent-primary) var(--bg-secondary);
+    }
+    
+    .font-serif-jp {
+      font-family: 'Noto Serif JP', serif;
+    }
+    
+    .font-sans-jp {
+      font-family: 'Zen Kaku Gothic New', sans-serif;
+    }
+    
+    .ukiyo-gradient {
+      background: linear-gradient(135deg, 
+        rgba(196, 30, 58, 0.1) 0%, 
+        rgba(139, 69, 19, 0.05) 50%, 
+        rgba(196, 30, 58, 0.1) 100%);
+    }
+    
+    .wave-pattern {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20'%3E%3Cpath d='M0 10 Q25 0 50 10 T100 10 V20 H0 Z' fill='%23c41e3a' opacity='0.1'/%3E%3C/svg%3E");
+      background-size: 100px 20px;
+      background-repeat: repeat-x;
+    }
+    
+    .dark .wave-pattern {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20'%3E%3Cpath d='M0 10 Q25 0 50 10 T100 10 V20 H0 Z' fill='%23ff4d6a' opacity='0.15'/%3E%3C/svg%3E");
+    }
+    
+    .cloud-float {
+      animation: cloudFloat 20s ease-in-out infinite;
+    }
+    
+    @keyframes cloudFloat {
+      0%, 100% { transform: translateX(0) translateY(0); }
+      25% { transform: translateX(10px) translateY(-5px); }
+      50% { transform: translateX(0) translateY(0); }
+      75% { transform: translateX(-10px) translateY(-5px); }
+    }
+    
+    .sun-pulse {
+      animation: sunPulse 4s ease-in-out infinite;
+    }
+    
+    @keyframes sunPulse {
+      0%, 100% { opacity: 0.8; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.05); }
+    }
+    
+    .bamboo-sway {
+      animation: bambooSway 6s ease-in-out infinite;
+      transform-origin: bottom center;
+    }
+    
+    @keyframes bambooSway {
+      0%, 100% { transform: rotate(-2deg); }
+      50% { transform: rotate(2deg); }
+    }
+    
+    .ink-drop {
+      animation: inkDrop 3s ease-out forwards;
+    }
+    
+    @keyframes inkDrop {
+      0% { opacity: 0; transform: translateY(-20px) scale(0.8); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    
+    .slide-in-left {
+      animation: slideInLeft 0.8s ease-out forwards;
+    }
+    
+    @keyframes slideInLeft {
+      0% { opacity: 0; transform: translateX(-50px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+    
+    .slide-in-right {
+      animation: slideInRight 0.8s ease-out forwards;
+    }
+    
+    @keyframes slideInRight {
+      0% { opacity: 0; transform: translateX(50px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+    
+    .fade-in-up {
+      animation: fadeInUp 0.6s ease-out forwards;
+    }
+    
+    @keyframes fadeInUp {
+      0% { opacity: 0; transform: translateY(30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    
+    .gear-rotate {
+      animation: gearRotate 10s linear infinite;
+    }
+    
+    @keyframes gearRotate {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    
+    .gear-rotate-reverse {
+      animation: gearRotateReverse 8s linear infinite;
+    }
+    
+    @keyframes gearRotateReverse {
+      0% { transform: rotate(360deg); }
+      100% { transform: rotate(0deg); }
+    }
+    
+    .neon-glow {
+      text-shadow: 0 0 10px var(--accent-primary), 0 0 20px var(--accent-primary), 0 0 30px var(--accent-primary);
+    }
+    
+    .card-hover {
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .card-hover:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(196, 30, 58, 0.2);
+    }
+    
+    .dark .card-hover:hover {
+      box-shadow: 0 20px 40px rgba(255, 77, 106, 0.2);
+    }
+    
+    .brush-stroke {
+      position: relative;
+    }
+    
+    .brush-stroke::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--accent-primary), transparent);
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+    }
+    
+    .brush-stroke:hover::after {
+      transform: scaleX(1);
+    }
+    
+    .mobile-menu {
+      transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .mobile-menu.closed {
+      transform: translateX(-100%);
+    }
+    
+    .mobile-menu.open {
+      transform: translateX(0);
+    }
+    
+    .star-rating {
+      cursor: pointer;
+    }
+    
+    .star-rating svg {
+      transition: all 0.2s ease;
+    }
+    
+    .star-rating svg:hover {
+      transform: scale(1.2);
+    }
+    
+    .parallax-layer {
+      will-change: transform;
+    }
+    
+    .glass-effect {
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    
+    .typing-cursor::after {
+      content: '|';
+      animation: blink 1s infinite;
+    }
+    
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+    
+    .social-icon {
+      transition: all 0.3s ease;
+    }
+    
+    .social-icon:hover {
+      transform: translateY(-5px) rotate(5deg);
+    }
+    
+    .scroll-indicator {
+      animation: scrollBounce 2s ease-in-out infinite;
+    }
+    
+    @keyframes scrollBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(10px); }
+    }
+    
+    .counter-number {
+      font-variant-numeric: tabular-nums;
+    }
+    
+    .section-divider {
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent-primary), var(--accent-secondary), var(--accent-primary), transparent);
+    }
+    
+    .chat-bubble {
+      animation: chatPop 0.3s ease-out;
+    }
+    
+    @keyframes chatPop {
+      0% { opacity: 0; transform: scale(0.8) translateY(10px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    
+    input:focus, textarea:focus, select:focus {
+      outline: 2px solid var(--accent-primary);
+      outline-offset: 2px;
+    }
+    
+    .skip-link {
+      position: absolute;
+      top: -40px;
+      left: 0;
+      padding: 8px;
+      z-index: 100;
+    }
+    
+    .skip-link:focus {
+      top: 0;
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+ </head>
+ <body class="h-full font-sans-jp" style="background-color: var(--bg-primary); color: var(--text-primary);"><a href="#main-content" class="skip-link sr-only focus:not-sr-only" style="background: var(--accent-primary); color: white;">Skip to main content</a>
+  <div id="app-wrapper" class="h-full w-full overflow-auto"><!-- Header / Navbar -->
+   <header id="navbar" class="fixed top-0 left-0 right-0 z-50 glass-effect transition-all duration-300" style="background-color: rgba(245, 240, 232, 0.8);">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" role="navigation" aria-label="Main navigation">
+     <div class="flex items-center justify-between h-16 md:h-20"><!-- Logo --> <a href="#beranda" class="flex items-center space-x-2" aria-label="Go to homepage">
+       <svg class="w-10 h-10 md:w-12 md:h-12" viewbox="0 0 60 60"><circle cx="30" cy="30" r="28" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3" /> <text x="30" y="42" text-anchor="middle" font-size="36" font-weight="bold" fill="#c41e3a" style="font-family: 'Noto Serif JP', serif;">
+         g
+        </text> <path d="M8 30 Q30 10 52 30" fill="none" stroke="#c41e3a" stroke-width="2" opacity="0.5" />
+       </svg></a> <!-- Desktop Menu -->
+      <div class="hidden md:flex items-center space-x-8"><a href="#beranda" class="brush-stroke text-sm font-medium hover:opacity-80 transition-opacity">Beranda</a> <a href="#tentang" class="brush-stroke text-sm font-medium hover:opacity-80 transition-opacity">data diri</a> <a href="#portfolio" class="brush-stroke text-sm font-medium hover:opacity-80 transition-opacity">Portofolio</a> <a href="#keahlian" class="brush-stroke text-sm font-medium hover:opacity-80 transition-opacity">Keahlian</a> <a href="#kontak" class="brush-stroke text-sm font-medium hover:opacity-80 transition-opacity">Kontak</a>
+      </div><!-- Right Side Controls -->
+      <div class="flex items-center space-x-4"><!-- Language Switcher --> <button id="langToggle" class="text-xs font-medium px-3 py-1 rounded-full border transition-all hover:scale-105" style="border-color: var(--accent-primary);" aria-label="Switch language"> <span id="langText">ID</span> </button> <!-- Dark Mode Toggle --> <button id="darkModeToggle" class="p-2 rounded-full transition-all hover:scale-110" aria-label="Toggle dark mode">
+        <svg id="sunIcon" class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+        </svg>
+        <svg id="moonIcon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+        </svg></button> <!-- Mobile Menu Button --> <button id="mobileMenuBtn" class="md:hidden p-2" aria-label="Open menu" aria-expanded="false">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg></button>
+      </div>
+     </div>
+    </nav>
+   </header><!-- Mobile Menu -->
+   <div id="mobileMenu" class="mobile-menu closed fixed inset-0 z-50 md:hidden" style="background-color: var(--bg-primary);" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+    <div class="flex flex-col h-full p-6">
+     <div class="flex justify-between items-center mb-8">
+      <svg class="w-10 h-10" viewbox="0 0 60 60"><text x="30" y="42" text-anchor="middle" font-size="36" font-weight="bold" fill="#c41e3a" style="font-family: 'Noto Serif JP', serif;">
+        g
+       </text>
+      </svg><button id="closeMobileMenu" class="p-2" aria-label="Close menu">
+       <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+       </svg></button>
+     </div><!-- Gear Animation -->
+     <div class="absolute top-20 right-4 opacity-20">
+      <svg class="w-16 h-16 gear-rotate" viewbox="0 0 100 100" fill="var(--accent-primary)"><path d="M50 20 L55 35 L70 30 L65 45 L80 50 L65 55 L70 70 L55 65 L50 80 L45 65 L30 70 L35 55 L20 50 L35 45 L30 30 L45 35 Z" /> <circle cx="50" cy="50" r="15" fill="var(--bg-primary)" />
+      </svg>
+     </div>
+     <nav class="flex flex-col space-y-6 mt-8"><a href="#beranda" class="text-2xl font-serif-jp font-medium slide-in-left" style="animation-delay: 0.1s;" onclick="closeMobileMenu()">Beranda</a> <a href="#tentang" class="text-2xl font-serif-jp font-medium slide-in-left" style="animation-delay: 0.2s;" onclick="closeMobileMenu()">data diri</a> <a href="#portfolio" class="text-2xl font-serif-jp font-medium slide-in-left" style="animation-delay: 0.3s;" onclick="closeMobileMenu()">Portofolio</a> <a href="#keahlian" class="text-2xl font-serif-jp font-medium slide-in-left" style="animation-delay: 0.4s;" onclick="closeMobileMenu()">Keahlian</a> <a href="#kontak" class="text-2xl font-serif-jp font-medium slide-in-left" style="animation-delay: 0.5s;" onclick="closeMobileMenu()">Kontak</a>
+     </nav>
+     <div class="mt-auto">
+      <div class="section-divider mb-6"></div>
+      <div class="flex space-x-4"><a href="#" class="social-icon p-3 rounded-full" style="background-color: var(--bg-secondary);" aria-label="LinkedIn">
+        <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+         <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+        </svg></a> <a href="#" class="social-icon p-3 rounded-full" style="background-color: var(--bg-secondary);" aria-label="GitHub">
+        <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+         <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+        </svg></a> <a href="#" class="social-icon p-3 rounded-full" style="background-color: var(--bg-secondary);" aria-label="Twitter">
+        <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+         <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+        </svg></a>
+      </div>
+     </div>
+    </div>
+   </div><!-- Main Content -->
+   <main id="main-content"><!-- Hero Section -->
+    <section id="beranda" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-16"><!-- Background Elements -->
+     <div class="absolute inset-0 ukiyo-gradient"></div><!-- Animated Sun -->
+     <div class="absolute top-20 right-10 md:right-20 sun-pulse">
+      <svg class="w-24 h-24 md:w-40 md:h-40" viewbox="0 0 100 100"><defs>
+        <radialgradient id="sunGrad" cx="50%" cy="50%" r="50%">
+         <stop offset="0%" style="stop-color:#c41e3a;stop-opacity:0.8" />
+         <stop offset="100%" style="stop-color:#c41e3a;stop-opacity:0" />
+        </radialgradient>
+       </defs> <circle cx="50" cy="50" r="45" fill="url(#sunGrad)" /> <circle cx="50" cy="50" r="25" fill="#c41e3a" opacity="0.6" />
+      </svg>
+     </div><!-- Floating Clouds -->
+     <div class="absolute top-32 left-10 cloud-float opacity-30">
+      <svg class="w-32 h-16" viewbox="0 0 200 80"><ellipse cx="60" cy="50" rx="40" ry="20" fill="currentColor" /> <ellipse cx="100" cy="40" rx="50" ry="25" fill="currentColor" /> <ellipse cx="150" cy="50" rx="35" ry="18" fill="currentColor" />
+      </svg>
+     </div>
+     <div class="absolute bottom-40 right-20 cloud-float opacity-20" style="animation-delay: -5s;">
+      <svg class="w-24 h-12" viewbox="0 0 200 80"><ellipse cx="60" cy="50" rx="40" ry="20" fill="currentColor" /> <ellipse cx="100" cy="40" rx="50" ry="25" fill="currentColor" /> <ellipse cx="150" cy="50" rx="35" ry="18" fill="currentColor" />
+      </svg>
+     </div><!-- Bamboo -->
+     <div class="absolute left-4 md:left-10 bottom-0 bamboo-sway opacity-40">
+      <svg class="w-8 md:w-12 h-64 md:h-96" viewbox="0 0 40 300"><rect x="15" y="0" width="10" height="300" fill="#2c2416" rx="2" /> <ellipse cx="20" cy="50" rx="15" ry="3" fill="#2c2416" opacity="0.5" /> <ellipse cx="20" cy="120" rx="15" ry="3" fill="#2c2416" opacity="0.5" /> <ellipse cx="20" cy="190" rx="15" ry="3" fill="#2c2416" opacity="0.5" /> <path d="M25 40 Q40 30 35 10" stroke="#2c2416" fill="none" stroke-width="2" /> <path d="M25 110 Q45 100 40 80" stroke="#2c2416" fill="none" stroke-width="2" />
+      </svg>
+     </div><!-- Mountain Silhouette -->
+     <div class="absolute bottom-0 left-0 right-0 opacity-10">
+      <svg class="w-full h-32 md:h-48" viewbox="0 0 1200 200" preserveaspectratio="none"><path d="M0 200 L0 150 L200 80 L400 120 L600 40 L800 100 L1000 60 L1200 130 L1200 200 Z" fill="currentColor" />
+      </svg>
+     </div><!-- Wave Pattern -->
+     <div class="absolute bottom-0 left-0 right-0 h-8 wave-pattern"></div><!-- Hero Content -->
+     <div class="relative z-10 text-center px-4 max-w-4xl mx-auto">
+      <div class="ink-drop">
+       <p class="text-sm md:text-base tracking-widest mb-4 opacity-70" style="color: var(--accent-primary);"><span id="greeting">こんにちは</span> · <span data-lang="welcome">Selamat Datang</span></p>
+      </div>
+      <h1 id="heroName" class="font-serif-jp text-4xl md:text-6xl lg:text-7xl font-bold mb-4 ink-drop" style="animation-delay: 0.2s;">GIAN ARKAAN</h1>
+      <p id="heroProfession" class="text-xl md:text-2xl font-light mb-6 ink-drop" style="animation-delay: 0.4s; color: var(--accent-secondary);">Creative Developer &amp; Designer</p>
+      <p id="heroTagline" class="text-lg md:text-xl font-serif-jp italic mb-8 ink-drop" style="animation-delay: 0.6s;">"Crafting Timeless Digital Worlds"</p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center ink-drop" style="animation-delay: 0.8s;"><a href="#portfolio" class="px-8 py-3 rounded-full font-medium transition-all hover:scale-105 hover:shadow-lg" style="background-color: var(--accent-primary); color: white;"> <span data-lang="view-portfolio">Lihat Portofolio</span> </a> <button class="px-8 py-3 rounded-full font-medium border-2 transition-all hover:scale-105" style="border-color: var(--accent-primary); color: var(--accent-primary);"> <span data-lang="download-cv">Unduh CV</span> </button>
+      </div><!-- Scroll Indicator -->
+      <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 scroll-indicator">
+       <svg class="w-6 h-10" fill="none" stroke="currentColor" viewbox="0 0 24 40"><rect x="6" y="2" width="12" height="20" rx="6" stroke-width="2" /> <circle cx="12" cy="10" r="2" fill="currentColor" />
+       </svg>
+      </div>
+     </div>
+    </section><!-- Stats Counter -->
+    <section class="py-12 md:py-16" style="background-color: var(--bg-secondary);">
+     <div class="max-w-6xl mx-auto px-4">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+       <div class="text-center fade-in-up">
+        <div class="text-3xl md:text-5xl font-bold font-serif-jp counter-number" style="color: var(--accent-primary);"><span class="counter" data-target="5">0</span>+
+        </div>
+        <p class="text-sm md:text-base mt-2 opacity-70" data-lang="years-exp">Tahun Pengalaman</p>
+       </div>
+       <div class="text-center fade-in-up" style="animation-delay: 0.1s;">
+        <div class="text-3xl md:text-5xl font-bold font-serif-jp counter-number" style="color: var(--accent-primary);"><span class="counter" data-target="50">0</span>+
+        </div>
+        <p class="text-sm md:text-base mt-2 opacity-70" data-lang="projects">Proyek Selesai</p>
+       </div>
+       <div class="text-center fade-in-up" style="animation-delay: 0.2s;">
+        <div class="text-3xl md:text-5xl font-bold font-serif-jp counter-number" style="color: var(--accent-primary);"><span class="counter" data-target="30">0</span>+
+        </div>
+        <p class="text-sm md:text-base mt-2 opacity-70" data-lang="clients">Klien Puas</p>
+       </div>
+       <div class="text-center fade-in-up" style="animation-delay: 0.3s;">
+        <div class="text-3xl md:text-5xl font-bold font-serif-jp counter-number" style="color: var(--accent-primary);"><span class="counter" data-target="15">0</span>+
+        </div>
+        <p class="text-sm md:text-base mt-2 opacity-70" data-lang="awards">Penghargaan</p>
+       </div>
+      </div>
+     </div>
+    </section><!-- About Section -->
+    <section id="tentang" class="py-16 md:py-24">
+     <div class="max-w-6xl mx-auto px-4">
+      <div class="grid md:grid-cols-2 gap-12 items-center"><!-- Avatar -->
+       <div class="relative">
+        <div class="aspect-square max-w-md mx-auto relative"><!-- Decorative Frame -->
+         <div class="absolute inset-0 rounded-lg" style="border: 2px solid var(--accent-primary); transform: rotate(3deg);"></div>
+         <div class="absolute inset-0 rounded-lg" style="border: 2px solid var(--accent-secondary); transform: rotate(-3deg);"></div><!-- Avatar Placeholder with Ukiyo-e Style -->
+         <div class="relative rounded-lg overflow-hidden h-full" style="background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);">
+          <svg class="w-full h-full" viewbox="0 0 400 400"><!-- Background Pattern --> <defs>
+            <pattern id="waves" patternunits="userSpaceOnUse" width="40" height="20">
+             <path d="M0 10 Q10 0 20 10 T40 10" fill="none" stroke="var(--accent-primary)" stroke-width="0.5" opacity="0.3" />
+            </pattern>
+           </defs> <rect fill="url(#waves)" width="400" height="400" /> <!-- Stylized Portrait --> <ellipse cx="200" cy="150" rx="80" ry="95" fill="var(--bg-secondary)" /> <ellipse cx="200" cy="140" rx="70" ry="85" fill="#f5deb3" opacity="0.8" /> <!-- Hair --> <path d="M130 120 Q150 60 200 50 Q250 60 270 120 Q280 80 260 50 Q200 20 140 50 Q120 80 130 120" fill="#2c2416" /> <!-- Eyes --> <ellipse cx="170" cy="140" rx="15" ry="8" fill="#2c2416" /> <ellipse cx="230" cy="140" rx="15" ry="8" fill="#2c2416" /> <!-- Eyebrows --> <path d="M150 125 Q170 120 185 125" stroke="#2c2416" stroke-width="2" fill="none" /> <path d="M215 125 Q230 120 250 125" stroke="#2c2416" stroke-width="2" fill="none" /> <!-- Nose --> <path d="M200 145 L195 170 Q200 175 205 170 L200 145" fill="none" stroke="#8b7355" stroke-width="1.5" /> <!-- Mouth --> <path d="M180 190 Q200 200 220 190" stroke="#c41e3a" stroke-width="2" fill="none" /> <!-- Kimono --> <path d="M120 250 Q130 220 200 210 Q270 220 280 250 L300 400 L100 400 Z" fill="var(--accent-primary)" opacity="0.8" /> <path d="M160 250 L200 400" stroke="white" stroke-width="1" opacity="0.3" /> <path d="M240 250 L200 400" stroke="white" stroke-width="1" opacity="0.3" /> <!-- Decorative Elements --> <circle cx="200" cy="270" r="15" fill="white" opacity="0.3" /> <text x="200" y="275" text-anchor="middle" font-size="14" fill="var(--accent-primary)">
+            紋
+           </text>
+          </svg>
+         </div>
+        </div>
+       </div><!-- About Content -->
+       <div>
+        <p class="text-sm tracking-widest mb-2" style="color: var(--accent-primary);" data-lang="about-title">-gian-</p>
+        <h2 class="text-3xl md:text-4xl font-serif-jp font-bold mb-6" data-lang="about-heading">Mengubah Ide Menjadi Karya Digital</h2>
+          </svg>
+          </div>
+        </div>
+         </div>
+        </div>
+        <h3 class="font-serif text-2xl font-bold text-gray-800 mb-2">Data Diri</h3>
+        <div class="w-16 h-1 bg-gradient-to-r from-blue-600 to-indigo-600 mx-auto rounded-full"></div>
+       </div>
+       <div class="space-y-4">
+        <div class="flex items-start space-x-3 "p-4 rounded-lg" style="background-color: var(--bg-secondary);";rounded-lg border border-red-100">
+         <div class="text-2xl flex-shrink-0">
+          👤
+         </div>
+         <div class="flex-1">
+          <p class="text-xs text-gray-500 font-semibold mb-1">Nama Lengkap</p>
+          <p class="text-sm text-gray-800 font-bold">Gian Arkaan Nugraha</p>
+         </div>
+        </div>
+        <div class="flex items-start space-x-3 "p-4 rounded-lg" style="background-color: var(--bg-secondary);"; rounded-lg border border-red-100">
+         <div class="text-2xl flex-shrink-0">
+          💬
+         </div>
+         <div class="flex-1">
+          <p class="text-xs text-gray-500 font-semibold mb-1">Nama Panggilan</p>
+          <p class="text-sm text-gray-800 font-bold">Gian</p>
+         </div>
+        </div>
+        <div class="flex items-start space-x-3 "p-4 rounded-lg" style="background-color: var(--bg-secondary);"; rounded-lg border border-red-100">
+         <div class="text-2xl flex-shrink-0">
+          📅
+         </div>
+         <div class="flex-1">
+          <p class="text-xs text-gray-500 font-semibold mb-1">Tempat, Tanggal Lahir</p>
+          <p class="text-sm text-gray-800 font-bold">Subang, 11 juni 2007</p>
+         </div>
+        </div>
+        <div class="flex items-start space-x-3 "p-4 rounded-lg" style="background-color: var(--bg-secondary);"; rounded-lg border border-red-100">
+         <div class="text-2xl flex-shrink-0">
+          ⚧️
+         </div>
+         <div class="flex-1">
+          <p class="text-xs text-gray-500 font-semibold mb-1">Jenis Kelamin</p>
+          <p class="text-sm text-gray-800 font-bold">Laki-laki</p>
+         </div>
+        </div>
+        <div class="flex items-start space-x-3 "p-4 rounded-lg" style="background-color: var(--bg-secondary);"; rounded-lg border border-red-100">
+         <div class="text-2xl flex-shrink-0">
+          🏠
+         </div>
+         <div class="flex-1">
+          <p class="text-xs text-gray-500 font-semibold mb-1">Alamat Domisili</p>
+          <p class="text-sm text-gray-800 font-bold">jalancagak</p>
+         </div>
+        </div>
+        <div class="flex items-start space-x-3 "p-4 rounded-lg" style="background-color: var(--bg-secondary);"; rounded-lg border border-red-100">
+         <div class="text-2xl flex-shrink-0">
+          🎓
+         </div>
+         <div class="flex-1">
+          <p class="text-xs text-gray-500 font-semibold mb-1">Status</p>
+          <p class="text-sm text-gray-800 font-bold">Pelajar</p>
+           </div>
+        </div>
+        <p id="aboutText" class="text-base md:text-lg leading-relaxed mb-6 opacity-80">Saya adalah seorang pelajar sekaligus developer dan desainer kreatif dengan passion dalam menciptakan pengalaman digital yang unik dan bermakna. Terinspirasi oleh estetika tradisional Jepang dan teknologi modern, saya menggabungkan keduanya untuk menciptakan karya yang timeless.</p>
+        <div class="grid grid-cols-2 gap-4 mb-8">
+         <div class="p-4 rounded-lg" style="background-color: var(--bg-secondary);">
+          <p class="font-bold" style="color: var(--accent-primary);">Web Development</p>
+          <p class="text-sm opacity-70">React, Vue, Node.js</p>
+         </div>
+         <div class="p-4 rounded-lg" style="background-color: var(--bg-secondary);">
+          <p class="font-bold" style="color: var(--accent-primary);">UI/UX Design</p>
+          <p class="text-sm opacity-70">Figma, Adobe XD</p>
+         </div>
+         <div class="p-4 rounded-lg" style="background-color: var(--bg-secondary);">
+          <p class="font-bold" style="color: var(--accent-primary);">Game Development</p>
+          <p class="text-sm opacity-70">Unity, Unreal</p>
+         </div>
+         <div class="p-4 rounded-lg" style="background-color: var(--bg-secondary);">
+          <p class="font-bold" style="color: var(--accent-primary);">Research</p>
+          <p class="text-sm opacity-70">AI/ML, HCI</p>
+         </div>
+        </div><a href="#kontak" class="inline-flex items-center space-x-2 font-medium transition-all hover:translate-x-2" style="color: var(--accent-primary);"> <span data-lang="lets-talk">Mari Berbincang</span>
+         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+         </svg></a>
+       </div>
+      </div>
+     </div>
+    </section>
+    <div class="section-divider max-w-4xl mx-auto"></div><!-- Portfolio Section -->
+    <section id="portfolio" class="py-16 md:py-24">
+     <div class="max-w-6xl mx-auto px-4">
+      <div class="text-center mb-12">
+       <p class="text-sm tracking-widest mb-2" style="color: var(--accent-primary);">PORTOFOLIO</p>
+       <h2 class="text-3xl md:text-4xl font-serif-jp font-bold mb-4" data-lang="portfolio-heading">Karya Pilihan</h2>
+       <p class="text-base opacity-70 max-w-2xl mx-auto" data-lang="portfolio-desc">Setiap proyek adalah cerita unik yang menggabungkan kreativitas dan teknologi</p>
+      </div><!-- Filter -->
+      <div class="flex flex-wrap justify-center gap-3 mb-12" role="tablist" aria-label="Portfolio filters"><button class="filter-btn px-4 py-2 rounded-full text-sm font-medium transition-all active" data-filter="all" role="tab" aria-selected="true" style="background-color: var(--accent-primary); color: white;"> <span data-lang="all">Semua</span> </button> <button class="filter-btn px-4 py-2 rounded-full text-sm font-medium transition-all" data-filter="web" role="tab" aria-selected="false" style="background-color: var(--bg-secondary);"> Web </button> <button class="filter-btn px-4 py-2 rounded-full text-sm font-medium transition-all" data-filter="game" role="tab" aria-selected="false" style="background-color: var(--bg-secondary);"> Game </button> <button class="filter-btn px-4 py-2 rounded-full text-sm font-medium transition-all" data-filter="design" role="tab" aria-selected="false" style="background-color: var(--bg-secondary);"> Design </button> <button class="filter-btn px-4 py-2 rounded-full text-sm font-medium transition-all" data-filter="research" role="tab" aria-selected="false" style="background-color: var(--bg-secondary);"> Research </button>
+      </div><!-- Portfolio Grid -->
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="portfolioGrid" role="tabpanel"><!-- Project 1 -->
+       <article class="portfolio-item card-hover rounded-xl overflow-hidden" data-category="web" style="background-color: var(--bg-secondary);">
+        <div class="aspect-video relative overflow-hidden">
+         <div class="absolute inset-0" style="background: linear-gradient(135deg, #c41e3a 0%, #8b4513 100%);">
+          <svg class="w-full h-full opacity-30" viewbox="0 0 400 225"><circle cx="350" cy="50" r="80" fill="white" opacity="0.3" /> <path d="M0 200 Q100 150 200 180 T400 160 V225 H0 Z" fill="white" opacity="0.2" />
+          </svg>
+         </div>
+         <div class="absolute inset-0 flex items-center justify-center"><span class="text-white text-4xl">🏯</span>
+         </div>
+        </div>
+        <div class="p-6">
+         <div class="flex items-center gap-2 mb-2"><span class="px-2 py-1 text-xs rounded-full" style="background-color: var(--accent-primary); color: white;">Web</span> <span class="text-xs opacity-50">2024</span>
+         </div>
+         <h3 class="text-lg font-bold mb-2">Edo Commerce</h3>
+         <p class="text-sm opacity-70 mb-4">Platform e-commerce dengan tema Edo period</p>
+         <div class="flex gap-2"><button class="share-btn p-2 rounded-full transition-all hover:scale-110" style="background-color: var(--bg-primary);" aria-label="Share on LinkedIn">
+           <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24">
+            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+           </svg></button> <button class="share-btn p-2 rounded-full transition-all hover:scale-110" style="background-color: var(--bg-primary);" aria-label="Share on Twitter">
+           <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+           </svg></button> <button class="copy-link-btn p-2 rounded-full transition-all hover:scale-110" style="background-color: var(--bg-primary);" aria-label="Copy link">
+           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+           </svg></button>
+         </div>
+        </div>
+       </article><!-- Project 2 -->
+       <article class="portfolio-item card-hover rounded-xl overflow-hidden" data-category="game" style="background-color: var(--bg-secondary);">
+        <div class="aspect-video relative overflow-hidden">
+         <div class="absolute inset-0" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);">
+          <div class="absolute inset-0 flex items-center justify-center">
+           <div class="text-4xl neon-glow">
+            ⚔️
+           </div>
+          </div><!-- Neon Grid -->
+          <svg class="w-full h-full absolute inset-0 opacity-20" viewbox="0 0 400 225"><defs>
+            <pattern id="grid" width="40" height="40" patternunits="userSpaceOnUse">
+             <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#ff4d6a" stroke-width="0.5" />
+            </pattern>
+           </defs> <rect fill="url(#grid)" width="400" height="225" />
+          </svg>
+         </div>
+        </div>
+        <div class="p-6">
+         <div class="flex items-center gap-2 mb-2"><span class="px-2 py-1 text-xs rounded-full" style="background-color: #9333ea; color: white;">Game</span> <span class="text-xs opacity-50">2024</span>
+         </div>
+         <h3 class="text-lg font-bold mb-2">Cyber Samurai</h3>
+         <p class="text-sm opacity-70 mb-4">Action RPG dengan setting cyberpunk Jepang</p>
+         <div class="flex gap-2"><button class="share-btn p-2 rounded-full transition-all hover:scale-110" style="background-color: var(--bg-primary);" aria-label="Share on LinkedIn">
+           <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24">
+            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+           </svg></button> <button class="share-btn p-2 rounded-full transition-all hover:scale-110" style="background-color: var(--bg-primary);" aria-label="Share on Twitter">
+           <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+           </svg></button> <button class="copy-link-btn p-2 rounded-full transition-all hover:scale-110" style="background-color: var(--bg-primary);" aria-label="Copy link">
+           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+           </svg></button>
+         </div>
+        </div>
+       </article><!-- Project 3 -->
+       <article class="portfolio-item card-hover rounded-xl overflow-hidden" data-category="design" style="background-color: var(--bg-secondary);">
+        <div class="aspect-video relative overflow-hidden">
+         <div class="absolute inset-0" style="background: linear-gradient(135deg, #f5f0e8 0%, #e8e0d4 100%);">
+          <svg class="w-full h-full" viewbox="0 0 400 225"><!-- Cherry Blossoms --> <circle cx="80" cy="60" r="8" fill="#ffb7c5" /> <circle cx="90" cy="50" r="6" fill="#ffb7c5" /> <circle cx="100" cy="65" r="7" fill="#ffb7c5" /> <circle cx="320" cy="80" r="8" fill="#ffb7c5" /> <circle cx="330" cy="70" r="6" fill="#ffb7c5" /> <circle cx="310" cy="90" r="7" fill="#ffb7c5" /> <!-- Branch --> <path d="M50 80 Q150 40 200 60 Q250 80 350 50" stroke="#8b4513" stroke-width="2" fill="none" />
+          </svg>
+         </div>
+         <div class="absolute inset-0 flex items-center justify-center"><span class="text-4xl">🌸</span>
+         </div>
+        </div>
+        <div class="p-6">
+         <div class="flex items-center gap-2 mb-2"><span class="px-2 py-1 text-xs rounded-full" style="background-color: #ec4899; color: white;">Design</span> <span class="text-xs opacity-50">2023</span>
+         </div>
+         <h3 class="text-lg font-bold mb-2">Sakura Brand Identity</h3>
+         <p class="text-sm opacity-70 mb-4">Branding untuk tea house modern</p>
+         <div class="flex gap-2"><button class="share-btn p-2 rounded-full transition-all hover:scale-110" style="background-color: var(--bg-primary);" aria-label="Share on LinkedIn">
+           <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24">
+            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+           </svg></button> <button class="share-btn p-2 rounded-full transition-all hover:scale-110" style="background-color: var(--bg-primary);" aria-label="Share on Twitter">
+           <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+           </svg></button> <button class="copy-link-btn p-2 rounded-full transition-all hover:scale-110" style="background-color: var(--bg-primary);" aria-label="Copy link">
+           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+           </svg></button>
+         </div>
+        </div>
+       </article><!-- Project 4 -->
+       <article class="portfolio-item card-hover rounded-xl overflow-hidden" data-category="research" style="background-color: var(--bg-secondary);">
+        <div class="aspect-video relative overflow-hidden">
+         <div class="absolute inset-0" style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);"><!-- Neural Network Visualization -->
+          <svg class="w-full h-full opacity-60" viewbox="0 0 400 225"><circle cx="80" cy="80" r="8" fill="#3b82f6" /> <circle cx="80" cy="145" r="8" fill="#3b82f6" /> <circle cx="200" cy="60" r="8" fill="#8b5cf6" /> <circle cx="200" cy="112" r="8" fill="#8b5cf6" /> <circle cx="200" cy="165" r="8" fill="#8b5cf6" /> <circle cx="320" cy="112" r="10" fill="#ec4899" /> <line x1="88" y1="80" x2="192" y2="60" stroke="#3b82f6" stroke-width="1" opacity="0.5" /> <line x1="88" y1="80" x2="192" y2="112" stroke="#3b82f6" stroke-width="1" opacity="0.5" /> <line x1="88" y1="145" x2="192" y2="112" stroke="#3b82f6" stroke-width="1" opacity="0.5" /> <line x1="88" y1="145" x2="192" y2="165" stroke="#3b82f6" stroke-width="1" opacity="0.5" /> <line x1="208" y1="60" x2="312" y2="112" stroke="#8b5cf6" stroke-width="1" opacity="0.5" /> <line x1="208" y1="112" x2="312" y2="112" stroke="#8b5cf6" stroke-width="1" opacity="0.5" /> <line x1="208" y1="165" x2="312" y2="112" stroke="#8b5cf6" stroke-width="1" opacity="0.5" />
+          </svg>
+         </div>
+         <div class="absolute inset-0 flex items-center justify-center"><span class="text-4xl">🧠</span>
+         </div>
+        </div>
+        <div class="p-6">
+         <div class="flex items-center gap-2 mb-2"><span class="px-2 py-1 text-xs rounded-full" style="background-color: #3b82f6; color: white;">Research</span> <span class="text-xs opacity-50">2023</span>
+         </div>
+         <h3 class="text-lg font-bold mb-2">AI Art Generator</h3>
+         <p class="text-sm opacity-70 mb-4">Riset generative AI untuk seni tradisional</p>
+         <div class="flex gap-2"><button class="share-btn p-2 rounded-full transition-all hover:scale-110" style="background-color: var(--bg-primary);" aria-label="Share on LinkedIn">
+           <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24">
+            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+           </svg></button> <button class="share-btn p-2 rounded-full transition-all hover:scale-110" style="background-color: var(--bg-primary);" aria-label="Share on Twitter">
+           <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+           </svg></button> <button class="copy-link-btn p-2 rounded-full transition-all hover:scale-110" style="background-color: var(--bg-primary);" aria-label="Copy link">
+           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+           </svg></button>
+         </div>
+        </div>
+       </article><!-- Project 5 -->
+       <article class="portfolio-item card-hover rounded-xl overflow-hidden" data-category="web" style="background-color: var(--bg-secondary);">
+        <div class="aspect-video relative overflow-hidden">
+         <div class="absolute inset-0" style="background: linear-gradient(135deg, #065f46 0%, #047857 100%);">
+          <svg class="w-full h-full opacity-40" viewbox="0 0 400 225"><!-- Zen Garden Pattern --> <path d="M0 180 Q100 160 200 180 T400 180" stroke="white" stroke-width="1" fill="none" /> <path d="M0 190 Q100 170 200 190 T400 190" stroke="white" stroke-width="1" fill="none" /> <path d="M0 200 Q100 180 200 200 T400 200" stroke="white" stroke-width="1" fill="none" /> <circle cx="300" cy="100" r="30" fill="white" opacity="0.2" /> <circle cx="100" cy="120" r="20" fill="white" opacity="0.2" />
+          </svg>
+         </div>
+         <div class="absolute inset-0 flex items-center justify-center"><span class="text-4xl">🍃</span>
+         </div>
+        </div>
+        <div class="p-6">
+         <div class="flex items-center gap-2 mb-2"><span class="px-2 py-1 text-xs rounded-full" style="background-color: var(--accent-primary); color: white;">Web</span> <span class="text-xs opacity-50">2023</span>
+         </div>
+         <h3 class="text-lg font-bold mb-2">Zen Garden App</h3>
+         <p class="text-sm opacity-70 mb-4">Aplikasi meditasi dengan ambient sounds</p>
+         <div class="flex gap-2"><button class="share-btn p-2 rounded-full transition-all hover:scale-110" style="background-color: var(--bg-primary);" aria-label="Share on LinkedIn">
+           <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24">
+            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+           </svg></button> <button class="share-btn p-2 rounded-full transition-all hover:scale-110" style="background-color: var(--bg-primary);" aria-label="Share on Twitter">
+           <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+           </svg></button> <button class="copy-link-btn p-2 rounded-full transition-all hover:scale-110" style="background-color: var(--bg-primary);" aria-label="Copy link">
+           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+           </svg></button>
+         </div>
+        </div>
+       </article><!-- Project 6 -->
+       <article class="portfolio-item card-hover rounded-xl overflow-hidden" data-category="game" style="background-color: var(--bg-secondary);">
+        <div class="aspect-video relative overflow-hidden">
+         <div class="absolute inset-0" style="background: linear-gradient(135deg, #7c2d12 0%, #9a3412 100%);"><!-- Steampunk Gears -->
+          <svg class="w-full h-full" viewbox="0 0 400 225"><g class="gear-rotate" style="transform-origin: 100px 112px;">
+            <circle cx="100" cy="112" r="40" fill="none" stroke="#fbbf24" stroke-width="3" />
+            <circle cx="100" cy="112" r="25" fill="none" stroke="#fbbf24" stroke-width="2" />
+            <path d="M100 70 L105 82 L95 82 Z" fill="#fbbf24" />
+            <path d="M100 154 L105 142 L95 142 Z" fill="#fbbf24" />
+            <path d="M58 112 L70 117 L70 107 Z" fill="#fbbf24" />
+            <path d="M142 112 L130 117 L130 107 Z" fill="#fbbf24" />
+           </g> <g class="gear-rotate-reverse" style="transform-origin: 300px 112px;">
+            <circle cx="300" cy="112" r="35" fill="none" stroke="#f97316" stroke-width="3" />
+            <circle cx="300" cy="112" r="20" fill="none" stroke="#f97316" stroke-width="2" />
+            <path d="M300 75 L305 87 L295 87 Z" fill="#f97316" />
+            <path d="M300 149 L305 137 L295 137 Z" fill="#f97316" />
+           </g>
+          </svg>
+         </div>
+         <div class="absolute inset-0 flex items-center justify-center"><span class="text-4xl">⚙️</span>
+         </div>
+        </div>
+        <div class="p-6">
+         <div class="flex items-center gap-2 mb-2"><span class="px-2 py-1 text-xs rounded-full" style="background-color: #9333ea; color: white;">Game</span> <span class="text-xs opacity-50">2022</span>
+         </div>
+         <h3 class="text-lg font-bold mb-2">Clockwork Empire</h3>
+         <p class="text-sm opacity-70 mb-4">Strategy game dengan setting steampunk</p>
+         <div class="flex gap-2"><button class="share-btn p-2 rounded-full transition-all hover:scale-110" style="background-color: var(--bg-primary);" aria-label="Share on LinkedIn">
+           <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24">
+            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+           </svg></button> <button class="share-btn p-2 rounded-full transition-all hover:scale-110" style="background-color: var(--bg-primary);" aria-label="Share on Twitter">
+           <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+           </svg></button> <button class="copy-link-btn p-2 rounded-full transition-all hover:scale-110" style="background-color: var(--bg-primary);" aria-label="Copy link">
+           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+           </svg></button>
+         </div>
+        </div>
+       </article>
+      </div>
+     </div>
+    </section>
+    <div class="section-divider max-w-4xl mx-auto"></div><!-- Skills Section -->
+    <section id="keahlian" class="py-16 md:py-24" style="background-color: var(--bg-secondary);">
+     <div class="max-w-6xl mx-auto px-4">
+      <div class="text-center mb-12">
+       <p class="text-sm tracking-widest mb-2" style="color: var(--accent-primary);" data-lang="skills-title">KEAHLIAN</p>
+       <h2 class="text-3xl md:text-4xl font-serif-jp font-bold mb-4" data-lang="skills-heading">Kemampuan &amp; Tools</h2>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6"><!-- Skill Category 1 -->
+       <div class="p-6 rounded-xl card-hover" style="background-color: var(--bg-primary);">
+        <div class="text-3xl mb-4">
+         💻
+        </div>
+        <h3 class="font-bold text-lg mb-3">Frontend</h3>
+        <div class="space-y-2">
+         <div class="flex justify-between items-center"><span class="text-sm">React/Vue</span>
+          <div class="w-24 h-2 rounded-full overflow-hidden" style="background-color: var(--bg-secondary);">
+           <div class="h-full rounded-full" style="width: 95%; background-color: var(--accent-primary);"></div>
+          </div>
+         </div>
+         <div class="flex justify-between items-center"><span class="text-sm">TypeScript</span>
+          <div class="w-24 h-2 rounded-full overflow-hidden" style="background-color: var(--bg-secondary);">
+           <div class="h-full rounded-full" style="width: 90%; background-color: var(--accent-primary);"></div>
+          </div>
+         </div>
+         <div class="flex justify-between items-center"><span class="text-sm">Tailwind</span>
+          <div class="w-24 h-2 rounded-full overflow-hidden" style="background-color: var(--bg-secondary);">
+           <div class="h-full rounded-full" style="width: 95%; background-color: var(--accent-primary);"></div>
+          </div>
+         </div>
+        </div>
+       </div><!-- Skill Category 2 -->
+       <div class="p-6 rounded-xl card-hover" style="background-color: var(--bg-primary);">
+        <div class="text-3xl mb-4">
+         ⚡
+        </div>
+        <h3 class="font-bold text-lg mb-3">Backend</h3>
+        <div class="space-y-2">
+         <div class="flex justify-between items-center"><span class="text-sm">Node.js</span>
+          <div class="w-24 h-2 rounded-full overflow-hidden" style="background-color: var(--bg-secondary);">
+           <div class="h-full rounded-full" style="width: 88%; background-color: var(--accent-primary);"></div>
+          </div>
+         </div>
+         <div class="flex justify-between items-center"><span class="text-sm">Python</span>
+          <div class="w-24 h-2 rounded-full overflow-hidden" style="background-color: var(--bg-secondary);">
+           <div class="h-full rounded-full" style="width: 85%; background-color: var(--accent-primary);"></div>
+          </div>
+         </div>
+         <div class="flex justify-between items-center"><span class="text-sm">PostgreSQL</span>
+          <div class="w-24 h-2 rounded-full overflow-hidden" style="background-color: var(--bg-secondary);">
+           <div class="h-full rounded-full" style="width: 82%; background-color: var(--accent-primary);"></div>
+          </div>
+         </div>
+        </div>
+       </div><!-- Skill Category 3 -->
+       <div class="p-6 rounded-xl card-hover" style="background-color: var(--bg-primary);">
+        <div class="text-3xl mb-4">
+         🎨
+        </div>
+        <h3 class="font-bold text-lg mb-3">Design</h3>
+        <div class="space-y-2">
+         <div class="flex justify-between items-center"><span class="text-sm">Figma</span>
+          <div class="w-24 h-2 rounded-full overflow-hidden" style="background-color: var(--bg-secondary);">
+           <div class="h-full rounded-full" style="width: 92%; background-color: var(--accent-primary);"></div>
+          </div>
+         </div>
+         <div class="flex justify-between items-center"><span class="text-sm">Adobe XD</span>
+          <div class="w-24 h-2 rounded-full overflow-hidden" style="background-color: var(--bg-secondary);">
+           <div class="h-full rounded-full" style="width: 85%; background-color: var(--accent-primary);"></div>
+          </div>
+         </div>
+         <div class="flex justify-between items-center"><span class="text-sm">Blender</span>
+          <div class="w-24 h-2 rounded-full overflow-hidden" style="background-color: var(--bg-secondary);">
+           <div class="h-full rounded-full" style="width: 75%; background-color: var(--accent-primary);"></div>
+          </div>
+         </div>
+        </div>
+       </div><!-- Skill Category 4 -->
+       <div class="p-6 rounded-xl card-hover" style="background-color: var(--bg-primary);">
+        <div class="text-3xl mb-4">
+         🎮
+        </div>
+        <h3 class="font-bold text-lg mb-3">Game Dev</h3>
+        <div class="space-y-2">
+         <div class="flex justify-between items-center"><span class="text-sm">Unity</span>
+          <div class="w-24 h-2 rounded-full overflow-hidden" style="background-color: var(--bg-secondary);">
+           <div class="h-full rounded-full" style="width: 88%; background-color: var(--accent-primary);"></div>
+          </div>
+         </div>
+         <div class="flex justify-between items-center"><span class="text-sm">Unreal</span>
+          <div class="w-24 h-2 rounded-full overflow-hidden" style="background-color: var(--bg-secondary);">
+           <div class="h-full rounded-full" style="width: 78%; background-color: var(--accent-primary);"></div>
+          </div>
+         </div>
+         <div class="flex justify-between items-center"><span class="text-sm">Godot</span>
+          <div class="w-24 h-2 rounded-full overflow-hidden" style="background-color: var(--bg-secondary);">
+           <div class="h-full rounded-full" style="width: 70%; background-color: var(--accent-primary);"></div>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- Contact Section -->
+    <section id="kontak" class="py-16 md:py-24">
+     <div class="max-w-4xl mx-auto px-4">
+      <div class="text-center mb-12">
+       <p class="text-sm tracking-widest mb-2" style="color: var(--accent-primary);" data-lang="contact-title">KONTAK</p>
+       <h2 class="text-3xl md:text-4xl font-serif-jp font-bold mb-4" data-lang="contact-heading">Mari Berkolaborasi</h2>
+       <p class="opacity-70" data-lang="contact-desc">Punya proyek menarik? Saya senang mendengarnya!</p>
+      </div>
+      <div class="rounded-2xl p-8 md:p-12" style="background-color: var(--bg-secondary);">
+       <form id="contactForm" class="space-y-6">
+        <div class="grid md:grid-cols-2 gap-6">
+         <div><label for="name" class="block text-sm font-medium mb-2" data-lang="form-name">Nama</label> <input type="text" id="name" name="name" required class="w-full px-4 py-3 rounded-lg border-2 transition-all focus:ring-2" style="background-color: var(--bg-primary); border-color: transparent;" placeholder="Nama Anda">
+         </div>
+         <div><label for="email" class="block text-sm font-medium mb-2">Email</label> <input type="email" id="email" name="email" required class="w-full px-4 py-3 rounded-lg border-2 transition-all focus:ring-2" style="background-color: var(--bg-primary); border-color: transparent;" placeholder="email@example.com">
+         </div>
+        </div>
+        <div><label for="message" class="block text-sm font-medium mb-2" data-lang="form-message">Pesan</label> <textarea id="message" name="message" rows="5" required class="w-full px-4 py-3 rounded-lg border-2 transition-all focus:ring-2 resize-none" style="background-color: var(--bg-primary); border-color: transparent;" placeholder="Ceritakan tentang proyek Anda..."></textarea>
+        </div><!-- Rating -->
+        <div><label class="block text-sm font-medium mb-2" data-lang="form-rating">Rating Portofolio</label>
+         <div class="flex items-center space-x-2" id="starRating" role="radiogroup" aria-label="Rating"><button type="button" class="star-btn p-1" data-rating="1" role="radio" aria-checked="false" aria-label="1 star">
+           <svg class="w-8 h-8 transition-colors" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+           </svg></button> <button type="button" class="star-btn p-1" data-rating="2" role="radio" aria-checked="false" aria-label="2 stars">
+           <svg class="w-8 h-8 transition-colors" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+           </svg></button> <button type="button" class="star-btn p-1" data-rating="3" role="radio" aria-checked="false" aria-label="3 stars">
+           <svg class="w-8 h-8 transition-colors" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+           </svg></button> <button type="button" class="star-btn p-1" data-rating="4" role="radio" aria-checked="false" aria-label="4 stars">
+           <svg class="w-8 h-8 transition-colors" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+           </svg></button> <button type="button" class="star-btn p-1" data-rating="5" role="radio" aria-checked="false" aria-label="5 stars">
+           <svg class="w-8 h-8 transition-colors" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+           </svg></button>
+         </div><input type="hidden" id="rating" name="rating" value="0">
+        </div><button type="submit" id="submitBtn" class="w-full py-4 rounded-lg font-medium text-white transition-all hover:scale-[1.02] hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed" style="background-color: var(--accent-primary);"> <span id="submitText" data-lang="form-submit">Kirim Pesan</span> <span id="submitLoading" class="hidden">
+          <svg class="animate-spin inline w-5 h-5 mr-2" fill="none" viewbox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" /> <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
+          </svg> Mengirim... </span> </button>
+       </form><!-- Success Message -->
+       <div id="successMessage" class="hidden text-center py-8">
+        <div class="text-5xl mb-4">
+         ✨
+        </div>
+        <h3 class="text-xl font-bold mb-2" data-lang="form-success">Terima Kasih!</h3>
+        <p class="opacity-70" data-lang="form-success-desc">Pesan Anda telah terkirim. Saya akan segera menghubungi Anda.</p>
+       </div>
+      </div>
+     </div>
+    </section>
+   </main><!-- Chatbot -->
+   <div id="chatbot" class="fixed bottom-6 right-6 z-40"><button id="chatToggle" class="w-14 h-14 rounded-full shadow-lg flex items-center justify-center transition-all hover:scale-110" style="background-color: var(--accent-primary);" aria-label="Open chat">
+     <svg id="chatIcon" class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+     </svg>
+     <svg id="chatCloseIcon" class="w-6 h-6 text-white hidden" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+     </svg></button>
+    <div id="chatWindow" class="hidden absolute bottom-16 right-0 w-80 md:w-96 rounded-2xl shadow-2xl overflow-hidden" style="background-color: var(--bg-primary);">
+     <div class="p-4 flex items-center gap-3" style="background-color: var(--accent-primary);">
+      <div class="w-10 h-10 rounded-full flex items-center justify-center" style="background-color: rgba(255,255,255,0.2);"><span class="text-white text-lg">🎭</span>
+      </div>
+      <div class="text-white">
+       <p class="font-bold">Asisten Portfolio</p>
+       <p class="text-xs opacity-80">Online</p>
+      </div>
+     </div>
+     <div id="chatMessages" class="h-72 overflow-y-auto p-4 space-y-3">
+      <div class="chat-bubble flex gap-2">
+       <div class="w-8 h-8 rounded-full flex-shrink-0 flex items-center justify-center text-sm" style="background-color: var(--bg-secondary);">
+        🎭
+       </div>
+       <div class="p-3 rounded-lg max-w-[80%]" style="background-color: var(--bg-secondary);">
+        <p class="text-sm" data-lang="chat-welcome">Halo! Saya asisten portfolio. Tanyakan tentang proyek, skill, atau pengalaman saya!</p>
+       </div>
+      </div>
+     </div>
+     <div class="p-4 border-t" style="border-color: var(--bg-secondary);">
+      <form id="chatForm" class="flex gap-2"><label for="chatInput" class="sr-only">Ketik pesan</label> <input type="text" id="chatInput" class="flex-1 px-4 py-2 rounded-full text-sm" style="background-color: var(--bg-secondary);" placeholder="Ketik pesan..."> <button type="submit" class="p-2 rounded-full" style="background-color: var(--accent-primary);" aria-label="Send message">
+        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+        </svg></button>
+      </form>
+     </div>
+    </div>
+   </div><!-- Footer -->
+   <footer class="py-12" style="background-color: var(--bg-secondary);">
+    <div class="max-w-6xl mx-auto px-4">
+     <div class="grid md:grid-cols-4 gap-8 mb-8"><!-- Brand -->
+      <div class="md:col-span-2">
+       <svg class="w-12 h-12 mb-4" viewbox="0 0 60 60"><text x="30" y="42" text-anchor="middle" font-size="36" font-weight="bold" fill="#c41e3a" style="font-family: 'Noto Serif JP', serif;">
+         g
+        </text>
+       </svg>
+       <p id="footerQuote" class="font-serif-jp italic opacity-70 mb-4">"Dalam setiap pixel, tersimpan cerita yang menunggu untuk diceritakan."</p>
+       <div class="flex space-x-4"><a href="#" class="social-icon p-2 rounded-full transition-all" style="background-color: var(--bg-primary);" aria-label="LinkedIn">
+         <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+          <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+         </svg></a> <a href="#" class="social-icon p-2 rounded-full transition-all" style="background-color: var(--bg-primary);" aria-label="GitHub">
+         <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+          <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+         </svg></a> <a href="#" class="social-icon p-2 rounded-full transition-all" style="background-color: var(--bg-primary);" aria-label="Twitter">
+         <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+         </svg></a> <a href="#" class="social-icon p-2 rounded-full transition-all" style="background-color: var(--bg-primary);" aria-label="Instagram">
+         <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+         </svg></a>
+       </div>
+      </div><!-- Quick Links -->
+      <div>
+       <h4 class="font-bold mb-4" data-lang="footer-links">Navigasi</h4>
+       <ul class="space-y-2 text-sm opacity-70">
+        <li><a href="#beranda" class="hover:opacity-100 transition-opacity" data-lang="nav-home">Beranda</a></li>
+        <li><a href="#tentang" class="hover:opacity-100 transition-opacity" data-lang="nav-about">Tentang</a></li>
+        <li><a href="#portfolio" class="hover:opacity-100 transition-opacity" data-lang="nav-portfolio">Portofolio</a></li>
+        <li><a href="#keahlian" class="hover:opacity-100 transition-opacity" data-lang="nav-skills">Keahlian</a></li>
+        <li><a href="#kontak" class="hover:opacity-100 transition-opacity" data-lang="nav-contact">Kontak</a></li>
+       </ul>
+      </div><!-- Contact Info -->
+      <div>
+       <h4 class="font-bold mb-4" data-lang="footer-contact">Hubungi</h4>
+       <ul class="space-y-2 text-sm opacity-70">
+        <li>hello@example.com</li>
+        <li>+62 812 3456 7890</li>
+        <li>Jakarta, Indonesia</li>
+       </ul>
+      </div>
+     </div>
+     <div class="section-divider mb-8"></div>
+     <div class="flex flex-col md:flex-row justify-between items-center text-sm opacity-70">
+      <p>© 2024 GIAN ARKAAN. All rights reserved.</p>
+      <p class="mt-2 md:mt-0" data-lang="footer-craft">Crafted with 💝 and ☕</p>
+     </div>
+    </div>
+   </footer><!-- Toast Notification -->
+   <div id="toast" class="fixed bottom-24 left-1/2 transform -translate-x-1/2 px-6 py-3 rounded-lg shadow-lg transition-all duration-300 opacity-0 translate-y-4 pointer-events-none z-50" style="background-color: var(--accent-primary); color: white;"><span id="toastMessage"></span>
+   </div>
+  </div>
+  <script>
+    // Configuration
+    const defaultConfig = {
+      hero_name: 'GIAN ARKAAN',
+      hero_profession: 'Creative Developer & Designer',
+      hero_tagline: '"Crafting Timeless Digital Worlds"',
+      about_text: 'Saya adalah seorang developer dan desainer kreatif dengan passion dalam menciptakan pengalaman digital yang unik dan bermakna. Terinspirasi oleh estetika tradisional Jepang dan teknologi modern, saya menggabungkan keduanya untuk menciptakan karya yang timeless.',
+      footer_quote: '"Dalam setiap pixel, tersimpan cerita yang menunggu untuk diceritakan."',
+      background_color: '#f5f0e8',
+      surface_color: '#e8e0d4',
+      text_color: '#2c2416',
+      primary_action_color: '#c41e3a',
+      secondary_action_color: '#8b4513',
+      font_family: 'Noto Serif JP',
+      font_size: 16
+    };
+    
+    let config = { ...defaultConfig };
+    let currentLang = 'id';
+    let isDarkMode = false;
+    let selectedRating = 0;
+    let feedbackData = [];
+    
+    // Translations
+    const translations = {
+      id: {
+        'welcome': 'Selamat Datang',
+        'view-portfolio': 'Lihat Portofolio',
+        'download-cv': 'Unduh CV',
+        'years-exp': 'Tahun Pengalaman',
+        'projects': 'Proyek Selesai',
+        'clients': 'Klien Puas',
+        'awards': 'Penghargaan',
+        'about-title': 'data diri',
+        'about-heading': 'Mengubah Ide Menjadi Karya Digital',
+        'lets-talk': 'Mari Berbincang',
+        'portfolio-heading': 'Karya Pilihan',
+        'portfolio-desc': 'Setiap proyek adalah cerita unik yang menggabungkan kreativitas dan teknologi',
+        'all': 'Semua',
+        'skills-title': 'KEAHLIAN',
+        'skills-heading': 'Kemampuan & Tools',
+        'contact-title': 'KONTAK',
+        'contact-heading': 'Mari Berkolaborasi',
+        'contact-desc': 'Punya proyek menarik? Saya senang mendengarnya!',
+        'form-name': 'Nama',
+        'form-message': 'Pesan',
+        'form-rating': 'Rating Portofolio',
+        'form-submit': 'Kirim Pesan',
+        'form-success': 'Terima Kasih!',
+        'form-success-desc': 'Pesan Anda telah terkirim. Saya akan segera menghubungi Anda.',
+        'chat-welcome': 'Halo! Saya asisten portfolio. Tanyakan tentang proyek, skill, atau pengalaman saya!',
+        'footer-links': 'Navigasi',
+        'footer-contact': 'Hubungi',
+        'footer-craft': 'Dibuat dengan 💝 dan ☕',
+        'nav-home': 'Beranda',
+        'nav-about': 'Tentang',
+        'nav-portfolio': 'Portofolio',
+        'nav-skills': 'Keahlian',
+        'nav-contact': 'Kontak',
+        'link-copied': 'Link berhasil disalin!'
+      },
+      en: {
+        'welcome': 'Welcome',
+        'view-portfolio': 'View Portfolio',
+        'download-cv': 'Download CV',
+        'years-exp': 'Years Experience',
+        'projects': 'Projects Done',
+        'clients': 'Happy Clients',
+        'awards': 'Awards',
+        'about-title': 'ABOUT ME',
+        'about-heading': 'Transforming Ideas into Digital Art',
+        'lets-talk': "Let's Talk",
+        'portfolio-heading': 'Featured Works',
+        'portfolio-desc': 'Each project is a unique story combining creativity and technology',
+        'all': 'All',
+        'skills-title': 'SKILLS',
+        'skills-heading': 'Capabilities & Tools',
+        'contact-title': 'CONTACT',
+        'contact-heading': "Let's Collaborate",
+        'contact-desc': 'Have an exciting project? I would love to hear about it!',
+        'form-name': 'Name',
+        'form-message': 'Message',
+        'form-rating': 'Portfolio Rating',
+        'form-submit': 'Send Message',
+        'form-success': 'Thank You!',
+        'form-success-desc': 'Your message has been sent. I will contact you soon.',
+        'chat-welcome': "Hello! I'm the portfolio assistant. Ask me about projects, skills, or experience!",
+        'footer-links': 'Navigation',
+        'footer-contact': 'Contact',
+        'footer-craft': 'Crafted with 💝 and ☕',
+        'nav-home': 'Home',
+        'nav-about': 'About',
+        'nav-portfolio': 'Portfolio',
+        'nav-skills': 'Skills',
+        'nav-contact': 'Contact',
+        'link-copied': 'Link copied!'
+      }
+    };
+    
+    // Data SDK Handler
+    const dataHandler = {
+      onDataChanged(data) {
+        feedbackData = data;
+      }
+    };
+    
+    // Element SDK Handler
+    async function onConfigChange(cfg) {
+      config = { ...defaultConfig, ...cfg };
+      
+      const heroName = document.getElementById('heroName');
+      const heroProfession = document.getElementById('heroProfession');
+      const heroTagline = document.getElementById('heroTagline');
+      const aboutText = document.getElementById('aboutText');
+      const footerQuote = document.getElementById('footerQuote');
+      
+      if (heroName) heroName.textContent = config.hero_name || defaultConfig.hero_name;
+      if (heroProfession) heroProfession.textContent = config.hero_profession || defaultConfig.hero_profession;
+      if (heroTagline) heroTagline.textContent = config.hero_tagline || defaultConfig.hero_tagline;
+      if (aboutText) aboutText.textContent = config.about_text || defaultConfig.about_text;
+      if (footerQuote) footerQuote.textContent = config.footer_quote || defaultConfig.footer_quote;
+      
+      // Apply colors
+      document.documentElement.style.setProperty('--bg-primary', config.background_color || defaultConfig.background_color);
+      document.documentElement.style.setProperty('--bg-secondary', config.surface_color || defaultConfig.surface_color);
+      document.documentElement.style.setProperty('--text-primary', config.text_color || defaultConfig.text_color);
+      document.documentElement.style.setProperty('--accent-primary', config.primary_action_color || defaultConfig.primary_action_color);
+      document.documentElement.style.setProperty('--accent-secondary', config.secondary_action_color || defaultConfig.secondary_action_color);
+      
+      // Apply font
+      const fontFamily = config.font_family || defaultConfig.font_family;
+      const fontSize = config.font_size || defaultConfig.font_size;
+      document.body.style.fontFamily = `${fontFamily}, sans-serif`;
+      document.body.style.fontSize = `${fontSize}px`;
+    }
+    
+    function mapToCapabilities(cfg) {
+      return {
+        recolorables: [
+          {
+            get: () => cfg.background_color || defaultConfig.background_color,
+            set: (v) => { cfg.background_color = v; if (window.elementSdk) window.elementSdk.setConfig({ background_color: v }); }
+          },
+          {
+            get: () => cfg.surface_color || defaultConfig.surface_color,
+            set: (v) => { cfg.surface_color = v; if (window.elementSdk) window.elementSdk.setConfig({ surface_color: v }); }
+          },
+          {
+            get: () => cfg.text_color || defaultConfig.text_color,
+            set: (v) => { cfg.text_color = v; if (window.elementSdk) window.elementSdk.setConfig({ text_color: v }); }
+          },
+          {
+            get: () => cfg.primary_action_color || defaultConfig.primary_action_color,
+            set: (v) => { cfg.primary_action_color = v; if (window.elementSdk) window.elementSdk.setConfig({ primary_action_color: v }); }
+          },
+          {
+            get: () => cfg.secondary_action_color || defaultConfig.secondary_action_color,
+            set: (v) => { cfg.secondary_action_color = v; if (window.elementSdk) window.elementSdk.setConfig({ secondary_action_color: v }); }
+          }
+        ],
+        borderables: [],
+        fontEditable: {
+          get: () => cfg.font_family || defaultConfig.font_family,
+          set: (v) => { cfg.font_family = v; if (window.elementSdk) window.elementSdk.setConfig({ font_family: v }); }
+        },
+        fontSizeable: {
+          get: () => cfg.font_size || defaultConfig.font_size,
+          set: (v) => { cfg.font_size = v; if (window.elementSdk) window.elementSdk.setConfig({ font_size: v }); }
+        }
+      };
+    }
+    
+    function mapToEditPanelValues(cfg) {
+      return new Map([
+        ['hero_name', cfg.hero_name || defaultConfig.hero_name],
+        ['hero_profession', cfg.hero_profession || defaultConfig.hero_profession],
+        ['hero_tagline', cfg.hero_tagline || defaultConfig.hero_tagline],
+        ['about_text', cfg.about_text || defaultConfig.about_text],
+        ['footer_quote', cfg.footer_quote || defaultConfig.footer_quote]
+      ]);
+    }
+    
+    // Initialize SDKs
+    async function initSDKs() {
+      if (window.elementSdk) {
+        window.elementSdk.init({
+          defaultConfig,
+          onConfigChange,
+          mapToCapabilities,
+          mapToEditPanelValues
+        });
+      }
+      
+      if (window.dataSdk) {
+        const result = await window.dataSdk.init(dataHandler);
+        if (!result.isOk) {
+          console.error('Failed to initialize Data SDK');
+        }
+      }
+    }
+    
+    // Toast notification
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMessage = document.getElementById('toastMessage');
+      toastMessage.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-4');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 3000);
+    }
+    
+    // Dark Mode Toggle
+    function toggleDarkMode() {
+      isDarkMode = !isDarkMode;
+      document.documentElement.classList.toggle('dark', isDarkMode);
+      
+      const sunIcon = document.getElementById('sunIcon');
+      const moonIcon = document.getElementById('moonIcon');
+      const navbar = document.getElementById('navbar');
+      
+      if (isDarkMode) {
+        sunIcon.classList.add('hidden');
+        moonIcon.classList.remove('hidden');
+        navbar.style.backgroundColor = 'rgba(26, 22, 18, 0.8)';
+        document.documentElement.style.setProperty('--bg-primary', '#1a1612');
+        document.documentElement.style.setProperty('--bg-secondary', '#2c2416');
+        document.documentElement.style.setProperty('--text-primary', '#f5f0e8');
+        document.documentElement.style.setProperty('--accent-primary', '#ff4d6a');
+        document.documentElement.style.setProperty('--accent-secondary', '#d4a574');
+      } else {
+        sunIcon.classList.remove('hidden');
+        moonIcon.classList.add('hidden');
+        navbar.style.backgroundColor = 'rgba(245, 240, 232, 0.8)';
+        document.documentElement.style.setProperty('--bg-primary', config.background_color || defaultConfig.background_color);
+        document.documentElement.style.setProperty('--bg-secondary', config.surface_color || defaultConfig.surface_color);
+        document.documentElement.style.setProperty('--text-primary', config.text_color || defaultConfig.text_color);
+        document.documentElement.style.setProperty('--accent-primary', config.primary_action_color || defaultConfig.primary_action_color);
+        document.documentElement.style.setProperty('--accent-secondary', config.secondary_action_color || defaultConfig.secondary_action_color);
+      }
+    }
+    
+    // Language Toggle
+    function toggleLanguage() {
+      currentLang = currentLang === 'id' ? 'en' : 'id';
+      document.getElementById('langText').textContent = currentLang.toUpperCase();
+      document.getElementById('greeting').textContent = currentLang === 'id' ? 'こんにちは' : 'Hello';
+      
+      document.querySelectorAll('[data-lang]').forEach(el => {
+        const key = el.getAttribute('data-lang');
+        if (translations[currentLang][key]) {
+          el.textContent = translations[currentLang][key];
+        }
+      });
+    }
+    
+    // Mobile Menu
+    function openMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      menu.classList.remove('closed');
+      menu.classList.add('open');
+      document.getElementById('mobileMenuBtn').setAttribute('aria-expanded', 'true');
+    }
+    
+    function closeMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      menu.classList.remove('open');
+      menu.classList.add('closed');
+      document.getElementById('mobileMenuBtn').setAttribute('aria-expanded', 'false');
+    }
+    
+    // Portfolio Filter
+    function filterPortfolio(category) {
+      const items = document.querySelectorAll('.portfolio-item');
+      const buttons = document.querySelectorAll('.filter-btn');
+      
+      buttons.forEach(btn => {
+        btn.classList.remove('active');
+        btn.style.backgroundColor = 'var(--bg-secondary)';
+        btn.style.color = 'inherit';
+        btn.setAttribute('aria-selected', 'false');
+      });
+      
+      const activeBtn = document.querySelector(`[data-filter="${category}"]`);
+      activeBtn.classList.add('active');
+      activeBtn.style.backgroundColor = 'var(--accent-primary)';
+      activeBtn.style.color = 'white';
+      activeBtn.setAttribute('aria-selected', 'true');
+      
+      items.forEach(item => {
+        if (category === 'all' || item.dataset.category === category) {
+          item.style.display = 'block';
+          item.classList.add('fade-in-up');
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    }
+    
+    // Star Rating
+    function updateStarRating(rating) {
+      selectedRating = rating;
+      document.getElementById('rating').value = rating;
+      
+      const stars = document.querySelectorAll('.star-btn');
+      stars.forEach((star, index) => {
+        const svg = star.querySelector('svg');
+        const isSelected = index < rating;
+        star.setAttribute('aria-checked', isSelected ? 'true' : 'false');
+        
+        if (isSelected) {
+          svg.setAttribute('fill', 'var(--accent-primary)');
+          svg.setAttribute('stroke', 'var(--accent-primary)');
+        } else {
+          svg.setAttribute('fill', 'none');
+          svg.setAttribute('stroke', 'currentColor');
+        }
+      });
+    }
+    
+    // Contact Form
+    async function handleContactSubmit(e) {
+      e.preventDefault();
+      
+      const submitBtn = document.getElementById('submitBtn');
+      const submitText = document.getElementById('submitText');
+      const submitLoading = document.getElementById('submitLoading');
+      const form = document.getElementById('contactForm');
+      const successMessage = document.getElementById('successMessage');
+      
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const message = document.getElementById('message').value;
+      
+      if (!name || !email || !message) return;
+      
+      submitBtn.disabled = true;
+      submitText.classList.add('hidden');
+      submitLoading.classList.remove('hidden');
+      
+      if (window.dataSdk) {
+        if (feedbackData.length >= 999) {
+          showToast('Batas maksimum feedback tercapai');
+          submitBtn.disabled = false;
+          submitText.classList.remove('hidden');
+          submitLoading.classList.add('hidden');
+          return;
+        }
+        
+        const result = await window.dataSdk.create({
+          name,
+          email,
+          message,
+          rating: selectedRating,
+          createdAt: new Date().toISOString()
+        });
+        
+        if (result.isOk) {
+          form.classList.add('hidden');
+          successMessage.classList.remove('hidden');
+        } else {
+          showToast('Gagal mengirim pesan');
+          submitBtn.disabled = false;
+          submitText.classList.remove('hidden');
+          submitLoading.classList.add('hidden');
+        }
+      } else {
+        setTimeout(() => {
+          form.classList.add('hidden');
+          successMessage.classList.remove('hidden');
+        }, 1500);
+      }
+    }
+    
+    // Chatbot
+    const chatResponses = {
+      'proyek': 'Saya telah mengerjakan berbagai proyek menarik seperti Edo Commerce, Cyber Samurai, dan Sakura Brand Identity. Masing-masing menggabungkan estetika tradisional dengan teknologi modern.',
+      'project': 'I have worked on various interesting projects like Edo Commerce, Cyber Samurai, and Sakura Brand Identity. Each combines traditional aesthetics with modern technology.',
+      'skill': 'Keahlian utama saya meliputi Frontend (React, Vue), Backend (Node.js, Python), Design (Figma), dan Game Development (Unity, Unreal).',
+      'skills': 'My main skills include Frontend (React, Vue), Backend (Node.js, Python), Design (Figma), and Game Development (Unity, Unreal).',
+      'pengalaman': 'Saya memiliki lebih dari 5 tahun pengalaman dalam industri kreatif digital, dengan fokus pada web development dan game design.',
+      'experience': 'I have over 5 years of experience in the digital creative industry, focusing on web development and game design.',
+      'kontak': 'Anda bisa menghubungi saya melalui form di bagian Kontak atau email ke hello@example.com.',
+      'contact': 'You can reach me through the Contact form or email hello@example.com.',
+      'default_id': 'Terima kasih atas pertanyaannya! Silakan tanyakan tentang proyek, skill, atau pengalaman saya.',
+      'default_en': 'Thanks for your question! Feel free to ask about my projects, skills, or experience.'
+    };
+    
+    function handleChatSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('chatInput');
+      const message = input.value.trim().toLowerCase();
+      if (!message) return;
+      
+      const messagesContainer = document.getElementById('chatMessages');
+      
+      // User message
+      const userBubble = document.createElement('div');
+      userBubble.className = 'chat-bubble flex gap-2 justify-end';
+      userBubble.innerHTML = `
+        <div class="p-3 rounded-lg max-w-[80%]" style="background-color: var(--accent-primary); color: white;">
+          <p class="text-sm">${input.value}</p>
+        </div>
+      `;
+      messagesContainer.appendChild(userBubble);
+      
+      // Bot response
+      let response = currentLang === 'id' ? chatResponses['default_id'] : chatResponses['default_en'];
+      
+      Object.keys(chatResponses).forEach(key => {
+        if (message.includes(key)) {
+          response = chatResponses[key];
+        }
+      });
+      
+      setTimeout(() => {
+        const botBubble = document.createElement('div');
+        botBubble.className = 'chat-bubble flex gap-2';
+        botBubble.innerHTML = `
+          <div class="w-8 h-8 rounded-full flex-shrink-0 flex items-center justify-center text-sm" style="background-color: var(--bg-secondary);">🎭</div>
+          <div class="p-3 rounded-lg max-w-[80%]" style="background-color: var(--bg-secondary);">
+            <p class="text-sm">${response}</p>
+          </div>
+        `;
+        messagesContainer.appendChild(botBubble);
+        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+      }, 500);
+      
+      input.value = '';
+      messagesContainer.scrollTop = messagesContainer.scrollHeight;
+    }
+    
+    function toggleChat() {
+      const chatWindow = document.getElementById('chatWindow');
+      const chatIcon = document.getElementById('chatIcon');
+      const chatCloseIcon = document.getElementById('chatCloseIcon');
+      
+      chatWindow.classList.toggle('hidden');
+      chatIcon.classList.toggle('hidden');
+      chatCloseIcon.classList.toggle('hidden');
+    }
+    
+    // Counter Animation
+    function animateCounters() {
+      const counters = document.querySelectorAll('.counter');
+      
+      counters.forEach(counter => {
+        const target = parseInt(counter.dataset.target);
+        const duration = 2000;
+        const increment = target / (duration / 16);
+        let current = 0;
+        
+        const updateCounter = () => {
+          current += increment;
+          if (current < target) {
+            counter.textContent = Math.ceil(current);
+            requestAnimationFrame(updateCounter);
+          } else {
+            counter.textContent = target;
+          }
+        };
+        
+        updateCounter();
+      });
+    }
+    
+    // Copy Link
+    function copyLink() {
+      const link = window.location.href;
+      navigator.clipboard.writeText(link).then(() => {
+        showToast(translations[currentLang]['link-copied']);
+      });
+    }
+    
+    // Event Listeners
+    document.addEventListener('DOMContentLoaded', () => {
+      initSDKs();
+      onConfigChange(config);
+      
+      // Dark Mode
+      document.getElementById('darkModeToggle').addEventListener('click', toggleDarkMode);
+      
+      // Language Toggle
+      document.getElementById('langToggle').addEventListener('click', toggleLanguage);
+      
+      // Mobile Menu
+      document.getElementById('mobileMenuBtn').addEventListener('click', openMobileMenu);
+      document.getElementById('closeMobileMenu').addEventListener('click', closeMobileMenu);
+      
+      // Portfolio Filters
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => filterPortfolio(btn.dataset.filter));
+      });
+      
+      // Star Rating
+      document.querySelectorAll('.star-btn').forEach(btn => {
+        btn.addEventListener('click', () => updateStarRating(parseInt(btn.dataset.rating)));
+      });
+      
+      // Contact Form
+      document.getElementById('contactForm').addEventListener('submit', handleContactSubmit);
+      
+      // Chatbot
+      document.getElementById('chatToggle').addEventListener('click', toggleChat);
+      document.getElementById('chatForm').addEventListener('submit', handleChatSubmit);
+      
+      // Copy Link Buttons
+      document.querySelectorAll('.copy-link-btn').forEach(btn => {
+        btn.addEventListener('click', copyLink);
+      });
+      
+      // Animate counters on scroll
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            animateCounters();
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.5 });
+      
+      const statsSection = document.querySelector('.counter').closest('section');
+      if (statsSection) observer.observe(statsSection);
+      
+      // Smooth scroll
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute('href'));
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+      
+      // System dark mode preference
+      if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        toggleDarkMode();
+      }
+    });
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9c86893e0604fd3b',t:'MTc3MDE3MDAyNS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
